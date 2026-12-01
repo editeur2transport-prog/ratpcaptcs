@@ -1,5 +1,5 @@
-// Remplace ces deux valeurs par celles de ton projet Supabase.
+// Configuration Supabase
 window.APP_CONFIG = {
-  SUPABASE_URL: "COLLE_ICI_URL_SUPABASE",
-  SUPABASE_ANON_KEY: "COLLE_ICI_CLE_PUBLIQUE_ANON"
+  SUPABASE_URL: "https://fkuqjbqojcbufcezwirh.supabase.co",
+  SUPABASE_ANON_KEY: "sb_publishable_JTAh3MR_Lpm3_c3ic2bHKw_KtW7YTSi"
 };
