@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>RATP CAP TCS — Portail d'exploitation</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><div class="capmark">CAP</div><div><b>RATP CAP TCS</b><small>PORTAIL D'EXPLOITATION</small></div></div>
+    <div id="top-user" class="top-user"></div>
+  </header>
+  <main>
+    <section id="setup" class="panel hidden">
+      <h1>Configuration du portail</h1>
+      <p>Ajoute les informations de ton projet Supabase dans <code>config.js</code>, puis recharge cette page.</p>
+    </section>
+    <section id="login" class="auth panel hidden">
+      <div class="eyebrow">ESPACE PERSONNEL</div><h1>Connexion conducteur</h1>
+      <p>Connecte-toi avec ton matricule et ton mot de passe.</p>
+      <form id="login-form">
+        <label>Matricule<input id="login-id" autocomplete="username" required placeholder="Ex. 1045"></label>
+        <label>Mot de passe<input id="login-pass" type="password" autocomplete="current-password" required></label>
+        <button class="primary">Se connecter</button>
+      </form><p id="login-error" class="error"></p>
+    </section>
+
+    <section id="driver" class="hidden">
+      <div class="welcome"><div><div class="eyebrow">ESPACE CONDUCTEUR</div><h1>Bonjour <span id="driver-name">Conducteur</span></h1><p>Retrouve ici tes informations et tes services.</p></div><div class="profile-chip" id="driver-matricule"></div></div>
+      <div class="cards">
+        <article class="card"><span class="muted">Pseudo Roblox</span><strong id="driver-roblox">—</strong></article>
+        <article class="card"><span class="muted">Matricule</span><strong id="driver-mat">—</strong></article>
+        <article class="card"><span class="muted">Statut</span><strong id="driver-status">Actif</strong></article>
+      </div>
+      <div class="panel"><div class="section-head"><div><div class="eyebrow">AFFECTATIONS</div><h2>Mes horaires</h2></div></div><div id="driver-shifts" class="table-wrap">Chargement…</div></div>
+    </section>
+
+    <section id="admin" class="hidden">
+      <div class="welcome"><div><div class="eyebrow">ESPACE PRIVÉ</div><h1>Administration</h1><p>Gestion du personnel et de l'exploitation RATP CAP TCS.</p></div><span class="admin-pill">SUPERADMIN</span></div>
+      <nav class="tabs">
+        <button class="tab active" data-tab="accounts">Personnel</button>
+        <button class="tab" data-tab="planning">Plannings</button>
+      </nav>
+      <section id="tab-accounts" class="panel">
+        <div class="section-head"><div><div class="eyebrow">RESSOURCES HUMAINES</div><h2>Créer un compte conducteur</h2></div></div>
+        <form id="create-form" class="form-grid">
+          <label>Nom et prénom<input id="new-name" required placeholder="Nom du conducteur"></label>
+          <label>Pseudo Roblox<input id="new-roblox" required placeholder="Pseudo Roblox"></label>
+          <label>Matricule<input id="new-mat" required placeholder="Ex. 1045"></label>
+          <label>Mot de passe provisoire<input id="new-pass" type="password" required minlength="8" placeholder="8 caractères minimum"></label>
+          <button class="primary full">Créer le compte</button>
+        </form><p id="create-message" class="message"></p>
+        <div class="section-head list-head"><div><div class="eyebrow">ÉQUIPE</div><h2>Conducteurs</h2></div><button id="refresh-users" class="secondary">Actualiser</button></div>
+        <div id="users-list" class="table-wrap">Chargement…</div>
+      </section>
+      <section id="tab-planning" class="panel hidden">
+        <div class="eyebrow">EXPLOITATION</div><h2>Créer un service</h2>
+        <form id="shift-form" class="form-grid">
+          <label>Conducteur<select id="shift-driver" required></select></label>
+          <label>Date<input id="shift-date" type="date" required></label>
+          <label>Ligne<input id="shift-line" required placeholder="Ex. 147"></label>
+          <label>Véhicule<input id="shift-bus" placeholder="Ex.  ন 4012"></label>
+          <label>Prise de service<input id="shift-start" type="time" required></label>
+          <label>Fin de service<input id="shift-end" type="time" required></label>
+          <label class="wide">Détails / itinéraire<textarea id="shift-notes" rows="2" placeholder="Terminus, pause, remarques…"></textarea></label>
+          <button class="primary full">Publier le service</button>
+        </form><p id="shift-message" class="message"></p>
+        <div class="section-head list-head"><h2>Services publiés</h2><button id="refresh-shifts" class="secondary">Actualiser</button></div>
+        <div id="admin-shifts" class="table-wrap">Chargement…</div>
+      </section>
+    </section>
+    <section id="blocked" class="panel hidden"><div class="eyebrow">ACCÈS SUSPENDU</div><h1>Compte désactivé</h1><p>Contacte l'administration RATP CAP TCS.</p></section>
+  </main>
+  <footer>RATP CAP TCS · Portail communautaire destiné à un jeu Roblox · Non affilié à RATP CAP</footer>
+  <script src="config.js"></script><script src="app.js"></script>
+</body></html>
